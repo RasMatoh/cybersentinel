@@ -1,0 +1,89 @@
+"""Shared constants for CyberSentinel."""
+
+from __future__ import annotations
+
+ATTACK_CATEGORIES: list[str] = [
+    "Port Scan",
+    "DoS",
+    "SQL Injection",
+    "Brute Force",
+    "C2 Beaconing",
+]
+ALL_CATEGORIES: list[str] = ATTACK_CATEGORIES + ["Benign"]
+
+DEFAULT_DB_PATH = "sqlite:///cybersentinel.db"
+DEFAULT_INTERFACE = "eth0"
+DEFAULT_MODEL_PATH = "models/ensemble.pkl"
+DEFAULT_REPORT_DIR = "reports"
+DEFAULT_UPLOAD_DIR = "uploads"
+
+PAYLOAD_SNIPPET_BYTES = 256
+TALKATIVE_PORT_MAX = 1024
+SYN_SCAN_UNIQUE_PORT_THRESHOLD = 15
+SYN_SCAN_WINDOW_SECONDS = 10.0
+HIGH_VOLUME_PACKET_THRESHOLD = 1000
+HIGH_VOLUME_WINDOW_SECONDS = 5.0
+AUTH_FAIL_PORTS = {22, 21, 80, 443}
+AUTH_FAIL_ATTEMPT_THRESHOLD = 10
+AUTH_FAIL_WINDOW_SECONDS = 30.0
+BEACON_MIN_OCCURRENCES = 5
+BEACON_STDDEV_THRESHOLD_SECONDS = 2.0
+RULE_BYPASS_CONFIDENCE = 0.85
+
+SYN_SCAN_CONFIDENCE = 0.92
+HIGH_VOLUME_CONFIDENCE = 0.9
+SQLI_CONFIDENCE = 0.95
+AUTH_FAIL_CONFIDENCE = 0.88
+BEACON_CONFIDENCE = 0.87
+
+SYN_FLAG_VALUE = 2
+TCP_FLAG_ENCODING = {
+    "": 0,
+    "F": 1,
+    "S": 2,
+    "R": 4,
+    "P": 8,
+    "A": 16,
+    "U": 32,
+    "E": 64,
+    "C": 128,
+}
+
+NUMERIC_FEATURES: list[str] = [
+    "packet_length",
+    "src_port",
+    "dst_port",
+    "flow_packet_count",
+    "flow_byte_count",
+    "flow_duration",
+    "inter_arrival_time",
+    "tcp_flags_encoded",
+]
+
+SYNTHETIC_DEFAULT_SAMPLES = 50000
+SYNTHETIC_RANDOM_STATE = 42
+TEST_RANDOM_STATE = 7
+
+RF_ESTIMATORS = 200
+RF_MAX_DEPTH = 15
+GB_ESTIMATORS = 150
+GB_LEARNING_RATE = 0.1
+LR_MAX_ITER = 500
+LR_C = 0.5
+
+NMAP_TIMEOUT_SECONDS = 60
+DEFAULT_NMAP_BINARY = "nmap"
+DEFAULT_NMAP_ARGS = "-Pn -O -sV --top-ports 100 --version-light --max-retries 2 --host-timeout 60s"
+TSHARK_TIMEOUT_SECONDS = 120
+LIVE_CAPTURE_PACKET_COUNT = 0
+LIVE_CAPTURE_STORE = False
+
+DEFAULT_INCIDENT_LIMIT = 50
+MAX_INCIDENT_LIMIT = 500
+
+SEVERITY_CRITICAL_THRESHOLD = 0.90
+SEVERITY_HIGH_THRESHOLD = 0.75
+SEVERITY_MEDIUM_THRESHOLD = 0.55
+
+HTTP_PORTS = {80, 8080, 8000, 443}
+MAX_PAYLOAD_DECODE_ERRORS = "replace"
